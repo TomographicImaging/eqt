@@ -1,4 +1,5 @@
-from qtpy import QtWidgets, QtCore
+from qtpy import QtCore, QtWidgets
+
 from eqt.ui import UISliderWidget
 
 
@@ -33,7 +34,7 @@ def addWidgetsToExample(form):
     form.addWidget(QtWidgets.QSpinBox(), 'SpinBox: ', 'spinBox')
     slider = QtWidgets.QSlider()
     slider.setOrientation(QtCore.Qt.Horizontal)
-    slider.setRange(0,10)
+    slider.setRange(0, 10)
     form.addWidget(slider, 'Slider: ', 'slider')
     form.addWidget(UISliderWidget.UISliderWidget(minimum=-0.5, maximum=0.5), 'UISliderWidget: ',
                    'uiSliderWidget')

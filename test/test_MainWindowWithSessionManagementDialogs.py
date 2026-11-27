@@ -4,10 +4,8 @@ from unittest import mock
 from eqt.ui.MainWindowWithSessionManagement import MainWindowWithSessionManagement
 from eqt.ui.SessionDialogs import LoadSessionDialog
 
-
 # Unit tests for the MainWindowWithSessionManagement class
 # methods which create dialogs
-
 
 
 class TestMainWindowWithSessionManagementCreateLoadSessionDialog(unittest.TestCase):

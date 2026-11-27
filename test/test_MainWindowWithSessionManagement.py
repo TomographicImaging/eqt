@@ -13,6 +13,7 @@ import eqt
 from eqt.io import zip_directory
 from eqt.ui.MainWindowWithSessionManagement import MainWindowWithSessionManagement
 
+
 class TestMainWindowWithSessionManagementInit(unittest.TestCase):
     '''
     Tests the init method of the MainWindowWithSessionManagement class
@@ -111,7 +112,6 @@ class TestMainWindowWithSessionManagementMenuBar(unittest.TestCase):
         settings_menu = menus[1].menu()
         self.assertEqual(settings_menu.actions()[0].text(), "App Settings")
         self.assertEqual(settings_menu.actions()[1].text(), "Set Session Directory")
-
 
 
 class TestMainWindowWithSessionManagementSetupSession(unittest.TestCase):

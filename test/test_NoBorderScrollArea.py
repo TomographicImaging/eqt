@@ -5,7 +5,6 @@ from qtpy.QtWidgets import QHBoxLayout, QPushButton, QWidget
 from eqt.ui.NoBorderScrollArea import NoBorderScrollArea
 
 
-
 class TestNoBorderScrollArea(unittest.TestCase):
     def setUp(self):
         '''Initialises a NoBorderScrollArea widget and adds it to a layout.'''

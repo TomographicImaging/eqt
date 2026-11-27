@@ -4,6 +4,7 @@ from unittest_parametrize import ParametrizedTestCase, param, parametrize
 
 from eqt.ui import UISliderWidget
 
+
 class TestUISliderWidget(ParametrizedTestCase):
     def setUp(self):
         self.test_widgets = {
