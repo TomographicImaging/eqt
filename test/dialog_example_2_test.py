@@ -68,22 +68,18 @@ class MainUI(QtWidgets.QMainWindow):
         self.dialog.close()
 
 
-_instance = None
-
-
 class DialogTest(unittest.TestCase):
     '''Test the margarita mixer GUI'''
     def setUp(self):
         '''Create the GUI'''
         super(DialogTest, self).setUp()
 
-        global _instance
-        if _instance is None:
-            _instance = QtWidgets.QApplication(sys.argv)
+        instance = QtWidgets.QApplication.instance()
+        if instance is None:
+            instance = QtWidgets.QApplication(sys.argv)
+        self.app = instance
 
-        self.app = _instance
         window = MainUI()
-        self.app = _instance
         self.window = window
         # QTest.mouseClick(self.window.push_button, Qt.LeftButton)
         # self.dialog = window.dialog
