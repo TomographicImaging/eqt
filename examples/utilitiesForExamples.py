@@ -1,5 +1,4 @@
-from qtpy import QtWidgets
-
+from qtpy import QtWidgets, QtCore
 from eqt.ui import UISliderWidget
 
 
@@ -32,7 +31,10 @@ def addWidgetsToExample(form):
     form.addWidget(qwidget, 'ComboBox: ', 'comboBox')
     form.addWidget(QtWidgets.QDoubleSpinBox(), 'DoubleSpinBox: ', 'doubleSpinBox')
     form.addWidget(QtWidgets.QSpinBox(), 'SpinBox: ', 'spinBox')
-    form.addWidget(QtWidgets.QSlider(), 'Slider: ', 'slider')
+    slider = QtWidgets.QSlider()
+    slider.setOrientation(QtCore.Qt.Horizontal)
+    slider.setRange(0,10)
+    form.addWidget(slider, 'Slider: ', 'slider')
     form.addWidget(UISliderWidget.UISliderWidget(minimum=-0.5, maximum=0.5), 'UISliderWidget: ',
                    'uiSliderWidget')
     form.addWidget(QtWidgets.QRadioButton('select me'), 'RadioButton: ', 'radioButton')
