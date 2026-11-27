@@ -23,6 +23,13 @@ class TestMainWindowWithSessionManagementInit(unittest.TestCase):
         self.title = "title"
         self.app_name = "App Name"
         MainWindowWithSessionManagement.createSessionsDirectorySelectionDialog = mock.MagicMock()
+        self.patcher = patch(
+            'eqt.ui.MainWindowWithSessionManagement.MainWindowWithSessionManagement.createMenu',
+            return_value=(1, {}))
+        self.patcher.start()
+
+    def tearDown(self):
+        self.patcher.stop()
 
     def test_init_sets_title_and_app_name(self):
         smw = MainWindowWithSessionManagement(self.title, self.app_name)
@@ -50,9 +57,7 @@ class TestMainWindowWithSessionManagementInit(unittest.TestCase):
         self.assertEqual(smw.settings.organizationName(), self.app_name)
         self.assertEqual(smw.settings.applicationName(), settings_name)
 
-    @patch('eqt.ui.MainWindowWithSessionManagement.MainWindowWithSessionManagement.createMenu',
-           return_value=(1, {}))
-    def test_init_calls_createMenu(self, mock_menu_bar):
+    def test_init_calls_createMenu(self):
         smw = MainWindowWithSessionManagement(self.title, self.app_name)
         smw.createMenu.assert_called_once()
 
