@@ -67,8 +67,6 @@ Before merging a pull request, all tests must pass. These can be run locally fro
 ```sh
 pytest
 ```
-> [!NOTE]
-> For files that test the GUI elements, the `@skip_ci` decorator skips these tests when the `CI` (or `CONDA_BUILD`) environment variable is set, unless `QT_QPA_PLATFORM=offscreen` is also set. GitHub Actions sets `QT_QPA_PLATFORM=offscreen`, so the GUI tests are run there too. To run them locally in the same way: `CI=true QT_QPA_PLATFORM=offscreen pytest`.
 
 ### Install and Run `pre-commit`
 Adhere to our styling guide by installing [`pre-commit`](https://pre-commit.com) in your local eqt environment:
@@ -92,7 +90,7 @@ The [`.pre-commit-config.yaml`](./.pre-commit-config.yaml) config file indicates
 ## Continuous Integration
 GitHub Actions automatically runs the unit tests on every commit via [`test.yml`](.github/workflows/test.yml).
 > [!NOTE]
-> The GUI tests are run in GitHub Actions with Qt rendering offscreen (`QT_QPA_PLATFORM=offscreen`). Tests that cannot run without a real display should include the `@skip_ci` decorator, which skips them whenever `CI` is set and `QT_QPA_PLATFORM` is not `offscreen`.
+> The GUI tests are run in GitHub Actions with Qt rendering offscreen (`QT_QPA_PLATFORM=offscreen`). Tests that cannot run without a real display should include the `@skip_ci` decorator.
 
 ### Testing
 

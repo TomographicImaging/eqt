@@ -13,10 +13,6 @@ import eqt
 from eqt.io import zip_directory
 from eqt.ui.MainWindowWithSessionManagement import MainWindowWithSessionManagement
 
-from . import skip_ci
-
-
-@skip_ci
 class TestMainWindowWithSessionManagementInit(unittest.TestCase):
     '''
     Tests the init method of the MainWindowWithSessionManagement class
@@ -75,7 +71,6 @@ class TestMainWindowWithSessionManagementInit(unittest.TestCase):
         smw.setupSession.assert_called_once()
 
 
-@skip_ci
 class TestMainWindowWithSessionManagementMenuBar(unittest.TestCase):
     '''
     Tests the expected menu bar is created
@@ -118,7 +113,7 @@ class TestMainWindowWithSessionManagementMenuBar(unittest.TestCase):
         self.assertEqual(settings_menu.actions()[1].text(), "Set Session Directory")
 
 
-@skip_ci
+
 class TestMainWindowWithSessionManagementSetupSession(unittest.TestCase):
     '''
     Tests the setupSession method of the MainWindowWithSessionManagement class
@@ -174,7 +169,6 @@ class TestMainWindowWithSessionManagementSetupSession(unittest.TestCase):
         self.smw.createSessionSelector.assert_not_called()
 
 
-@skip_ci
 class TestMainWindowWithSessionManagementCreateSessionSelector(unittest.TestCase):
     '''
     Tests the createSessionSelector method of the MainWindowWithSessionManagement class
@@ -224,7 +218,6 @@ class TestMainWindowWithSessionManagementCreateSessionSelector(unittest.TestCase
         shutil.rmtree("Test_Folder")
 
 
-@skip_ci
 class TestSelectLoadSessionsDirectorySelectedInSessionSelector(unittest.TestCase):
     '''
     Tests the `selectLoadSessionsDirectorySelectedInSessionSelector` method of the
@@ -247,7 +240,6 @@ class TestSelectLoadSessionsDirectorySelectedInSessionSelector(unittest.TestCase
         assert self.smw.createSessionsDirectorySelectionDialog.called_once_with(new_session=True)
 
 
-@skip_ci
 class TestCreateSessionFolder(unittest.TestCase):
     '''
     Tests the createSessionFolder method of the MainWindowWithSessionManagement class
@@ -277,7 +269,6 @@ class TestCreateSessionFolder(unittest.TestCase):
         shutil.rmtree("Test_Folder")
 
 
-@skip_ci
 class TestLoadSessionConfig(unittest.TestCase):
     '''
     Tests the loadSessionConfig method of the `MainWindowWithSessionManagement` class.
@@ -324,7 +315,6 @@ class TestLoadSessionConfig(unittest.TestCase):
             shutil.rmtree("Test_Folder")
 
 
-@skip_ci
 class TestSaveSession(unittest.TestCase):
     '''
     Tests:
@@ -413,7 +403,6 @@ class TestSaveSession(unittest.TestCase):
             shutil.rmtree("Test_Folder")
 
 
-@skip_ci
 class TestRemoveTempMethods(unittest.TestCase):
     '''
     Tests:

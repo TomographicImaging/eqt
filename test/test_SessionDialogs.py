@@ -14,10 +14,6 @@ from eqt.ui.SessionDialogs import (
     WarningDialog,
 )
 
-from . import skip_ci
-
-
-@skip_ci
 class TestWarningDialog(unittest.TestCase):
     def test_init(self):
         wd = WarningDialog()

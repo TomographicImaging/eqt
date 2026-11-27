@@ -7,8 +7,6 @@ from qtpy.QtTest import QTest
 
 from eqt.ui import FormDialog
 
-from . import skip_ci
-
 
 class MainUI(QtWidgets.QMainWindow):
     def __init__(self, parent=None):
@@ -75,7 +73,6 @@ _instance = None
 
 class DialogTest(unittest.TestCase):
     '''Test the margarita mixer GUI'''
-    @skip_ci
     def setUp(self):
         '''Create the GUI'''
         super(DialogTest, self).setUp()
@@ -91,17 +88,14 @@ class DialogTest(unittest.TestCase):
         # QTest.mouseClick(self.window.push_button, Qt.LeftButton)
         # self.dialog = window.dialog
 
-    @skip_ci
     def tearDown(self):
         del self.app
         super(DialogTest, self).tearDown()
 
-    @skip_ci
     def test_close(self):
         self.window.close()
         self.assertTrue(True)
 
-    @skip_ci
     def test_openclose_dialog(self):
         QTest.mouseClick(self.window.push_button, Qt.LeftButton)
         dialog = self.window.dialog
