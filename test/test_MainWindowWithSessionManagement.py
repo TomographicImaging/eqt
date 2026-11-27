@@ -241,8 +241,8 @@ class TestSelectLoadSessionsDirectorySelectedInSessionSelector(unittest.TestCase
 
     def test_selectLoadSessionsDirectorySelectedInSessionSelector(self):
         self.smw.selectLoadSessionsDirectorySelectedInSessionSelector(self.load_session_dialog)
-        assert self.load_session_dialog.close.called_once()
-        assert self.smw.createSessionsDirectorySelectionDialog.called_once_with(new_session=True)
+        self.load_session_dialog.close.assert_called_once()
+        self.smw.createSessionsDirectorySelectionDialog.assert_called_once_with(new_session=True)
 
 
 class TestCreateSessionFolder(unittest.TestCase):
