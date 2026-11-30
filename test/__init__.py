@@ -20,7 +20,6 @@ else:
         return fn
 
 
-@skip_ci
 def test_import():
     from dialog_example_2_test import DialogTest, MainUI # NOQA:F401 isort:skip
 

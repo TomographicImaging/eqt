@@ -14,10 +14,7 @@ from eqt.ui.SessionDialogs import (
     WarningDialog,
 )
 
-from . import skip_ci
 
-
-@skip_ci
 class TestWarningDialog(unittest.TestCase):
     def test_init(self):
         wd = WarningDialog()
@@ -34,7 +31,6 @@ class TestWarningDialog(unittest.TestCase):
         self.assertEqual(wd.windowTitle(), window_title)
 
 
-@skip_ci
 class TestErrorDialog(unittest.TestCase):
     def test_init(self):
         ed = ErrorDialog()
@@ -51,7 +47,6 @@ class TestErrorDialog(unittest.TestCase):
         self.assertEqual(ed.windowTitle(), window_title)
 
 
-@skip_ci
 class TestSaveSessionDialog(unittest.TestCase):
     def test_init(self):
         ssd = SaveSessionDialog()
@@ -63,7 +58,6 @@ class TestSaveSessionDialog(unittest.TestCase):
         self.assertEqual(ssd.windowTitle(), title)
 
 
-@skip_ci
 class TestSessionDirectorySelectionDialog(unittest.TestCase):
     def test_init(self):
         sdsd = SessionDirectorySelectionDialog()
@@ -113,7 +107,6 @@ class TestSessionDirectorySelectionDialog(unittest.TestCase):
         self.assertEqual(sdsd.selected_dir, example_dir)
 
 
-@skip_ci
 class TestLoadSessionDialog(unittest.TestCase):
     def test_init(self):
         lsd = LoadSessionDialog()
@@ -132,7 +125,6 @@ class TestLoadSessionDialog(unittest.TestCase):
             f"Currently loading sessions from: {location_of_session_files}")
 
 
-@skip_ci
 class TestAppSettingsDialog(unittest.TestCase):
     def test_init(self):
         asd = AppSettingsDialog()

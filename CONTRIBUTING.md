@@ -67,8 +67,6 @@ Before merging a pull request, all tests must pass. These can be run locally fro
 ```sh
 pytest
 ```
-> [!NOTE]
-> For files that test the GUI elements, the `@skip_ci` decorator has been included to skip these tests when the GitHub Actions are executed after pushing/merging. Without the decorator, these GUI test files will cause the `pytest` GitHub Action to fail.
 
 ### Install and Run `pre-commit`
 Adhere to our styling guide by installing [`pre-commit`](https://pre-commit.com) in your local eqt environment:
@@ -90,9 +88,9 @@ pre-commit run --files [path]
 The [`.pre-commit-config.yaml`](./.pre-commit-config.yaml) config file indicates the repositories and the hooks which will be applied automatically.
 
 ## Continuous Integration
-GitHub Actions automatically runs a subset of the unit tests on every commit via [`test.yml`](.github/workflows/test.yml).
+GitHub Actions automatically runs the unit tests on every commit via [`test.yml`](.github/workflows/test.yml).
 > [!NOTE]
-> GitHub Actions does not currently support unit tests that test GUI elements. These tests should include the `@skip_ci` decorator so that they are skipped when the GitHub Actions are executed.
+> The GUI tests are run in GitHub Actions with Qt rendering offscreen (`QT_QPA_PLATFORM=offscreen`). Tests that cannot run without a real display should include the `@skip_ci` decorator.
 
 ### Testing
 
