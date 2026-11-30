@@ -10,7 +10,7 @@ jobs:
     strategy:
       matrix:
         python: [3.11, 3.14]
-        qtbindings: ['PySide6', 'PyQt6'],
+        qtbindings: ['PySide6', 'PyQt6']
     steps:
     - uses: actions/checkout@v4
       with:
