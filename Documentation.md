@@ -75,7 +75,7 @@ message = QtCore.Signal(str)
 status = QtCore.Signal(tuple)
 ```
 
-Read more on [Qt signals and slots](https://doc.qt.io/qt-5/signalsandslots.html) and on how to use them in [PySide2](https://wiki.qt.io/Qt_for_Python_Signals_and_Slots).
+Read more on signals and slots in [Qt5](https://doc.qt.io/qt-5/signalsandslots.html) or [Qt6](https://doc.qt.io/qt-6/signalsandslots.html) and on how to use them in [PySide2](https://wiki.qt.io/Qt_for_Python_Signals_and_Slots).
 
 ### Destruction of Worker and associated payload
 
