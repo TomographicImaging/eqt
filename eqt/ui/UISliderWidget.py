@@ -167,7 +167,7 @@ class UISliderWidget(QWidget):
         The locale is set to "en_US" to enforce the correct
         decimal format (i.e. '3.14', instead of '3,14').
         '''
-        self.validator = QtGui.QDoubleValidator()
+        self.validator = QtGui.QDoubleValidator(self)
         self.validator.setBottom(self.minimum)
         self.validator.setTop(self.maximum)
         self.validator.setNotation(QtGui.QDoubleValidator.StandardNotation)

@@ -36,7 +36,7 @@ class ReOrderableListWidget(QtWidgets.QTableWidget):
         button.setIcon(icon)
         button.clicked.connect(self.onClickDelete)
         button.setMaximumSize(button.minimumSizeHint())
-        verticalLayout.setContentsMargins(1, -0.9, 1, -0.9)
+        verticalLayout.setContentsMargins(1, 1, 1, 1)
         layout.setContentsMargins(2, 1, 2, 1)
 
         layout.addWidget(QtWidgets.QLabel(name))
